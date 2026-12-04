@@ -1152,6 +1152,12 @@
     "dest": "Ksr Bengaluru"
   },
   {
+    "number": "06523",
+    "name": "SMVB TVCN SPL",
+    "src": "SMVT BENGALURU",
+    "dest": "TRIVANDRUM NORTH"
+  },
+  {
     "number": "06547",
     "name": "SMVB TVCN SPL",
     "src": "SMVT BENGALURU",
