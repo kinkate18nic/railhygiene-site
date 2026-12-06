@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-06T03:54:37.011Z",
+  "lastUpdated": "2026-12-06T22:01:46.711Z",
   "statsByTrain": {
     "10116": {
       "trainName": "MAO BDTS EXPRESS",
@@ -57500,6 +57500,95 @@
       "avgToiletRating": 1.6666666666666667,
       "avgDustbinRating": 0
     },
+    "22366": {
+      "trainName": "SMVB DNR SF EXP",
+      "feedbackCount": 1,
+      "sumGeneralRating": 2,
+      "sumFloorRating": 2,
+      "sumToiletRating": 2,
+      "sumDustbinRating": 4,
+      "ratingCounts": {
+        "generalCoach": 1,
+        "coachFloor": 1,
+        "toilet": 2,
+        "dustbin": 2
+      },
+      "statusCounts": {
+        "coachFloorStatus": {
+          "Dirty": 1
+        },
+        "toilet1Status": {
+          "Dirty": 1
+        },
+        "toilet2Status": {
+          "Dirty": 1
+        },
+        "dustbin1Status": {
+          "Usable": 1
+        },
+        "dustbin2Status": {
+          "Usable": 1
+        }
+      },
+      "booleanCounts": {
+        "toilet1Trash": 0,
+        "toilet2Trash": 0,
+        "toilet1WaterNA": 1,
+        "toilet2WaterNA": 1
+      },
+      "feedbacksByDate": {
+        "2026-12-05": 1
+      },
+      "coachStats": {
+        "S9": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 2,
+          "sumFloorRating": 2,
+          "sumToiletRating": 2,
+          "sumDustbinRating": 4,
+          "ratingCounts": {
+            "generalCoach": 1,
+            "coachFloor": 1,
+            "toilet": 2,
+            "dustbin": 2
+          },
+          "statusCounts": {
+            "coachFloorStatus": {
+              "Dirty": 1
+            },
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {
+              "Dirty": 1
+            },
+            "dustbin1Status": {
+              "Usable": 1
+            },
+            "dustbin2Status": {
+              "Usable": 1
+            }
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 1,
+            "toilet2WaterNA": 1
+          },
+          "feedbacksByDate": {
+            "2026-12-05": 1
+          },
+          "avgGeneralRating": 2,
+          "avgFloorRating": 2,
+          "avgToiletRating": 1,
+          "avgDustbinRating": 2
+        }
+      },
+      "avgGeneralRating": 2,
+      "avgFloorRating": 2,
+      "avgToiletRating": 1,
+      "avgDustbinRating": 2
+    },
     "22402": {
       "trainName": "MCTM DEE AC SF",
       "feedbackCount": 1,
@@ -74465,7 +74554,7 @@
     }
   },
   "overallStats": {
-    "totalFeedbacks": 1154,
+    "totalFeedbacks": 1155,
     "feedbacksByDate": {
       "2026-11-25": 6,
       "2026-11-04": 2,
@@ -74707,7 +74796,8 @@
       "2026-10-17": 1,
       "2026-05-02": 1,
       "2026-08-26": 1,
-      "2026-10-01": 1
+      "2026-10-01": 1,
+      "2026-12-05": 1
     }
   }
 }
