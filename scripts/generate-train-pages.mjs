@@ -4,6 +4,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { reportDates, trainPageQuality } from "./train-page-quality.mjs";
+import { loadPublicSummary } from "./public-snapshot.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_DIR = path.join(ROOT, "data");
@@ -32,6 +33,9 @@ const GA4_TAG = `  <!-- Google tag (gtag.js) -->
 const MIN_TRAIN_COUNT = 3_000;
 const MAX_TRAIN_COUNT = 10_000;
 const offline = process.argv.includes("--offline");
+const publicBackend = process.env.RAILHYGIENE_PUBLIC_DATA_BACKEND || "legacy";
+if (!["legacy", "static"].includes(publicBackend)) throw new Error("Unknown public data backend; refusing fallback.");
+const routeLabel = train => train.src && train.dest ? `${train.src} → ${train.dest}` : "Route details not listed";
 
 const STATIC_SITEMAP_URLS = [
   ["", "index.html"],
@@ -229,6 +233,13 @@ function validateCachedSummary(summary) {
 }
 
 async function loadSummary() {
+  if (!offline && publicBackend === "static") {
+    const summary = validateCachedSummary(await loadPublicSummary({
+      directory: process.env.RAILHYGIENE_LOCAL_PUBLIC_DATA === "true" ? path.join(DATA_DIR, "feedback") : null,
+    }));
+    await writeJson(SUMMARY_CACHE, summary);
+    return summary;
+  }
   if (!offline) {
     try {
       const document = await fetchJson(DASHBOARD_SUMMARY_URL, "dashboard summary");
@@ -398,7 +409,7 @@ function renderInterpretation(train, stats, quality, lastReport) {
   return `
     <section class="panel" aria-labelledby="interpretation-heading">
       <h2 id="interpretation-heading">${escapeHtml(train.number)} ${escapeHtml(train.name)}: what passengers reported</h2>
-      <p>RailHygiene currently has ${feedbackCount === 1 ? "one community report" : `${feedbackCount} community reports`} for this ${escapeHtml(train.src)} to ${escapeHtml(train.dest)} service, covering ${coachCount || "no identified"} ${coachCount === 1 ? "coach" : "coaches"} across ${dateCount || "no recorded"} journey ${dateCount === 1 ? "date" : "dates"}. ${categorySummary}</p>
+      <p>RailHygiene currently has ${feedbackCount === 1 ? "one community report" : `${feedbackCount} community reports`} for ${escapeHtml(train.name)} (${train.number})${train.src && train.dest ? `, running from ${escapeHtml(train.src)} to ${escapeHtml(train.dest)}` : ""}, covering ${coachCount || "no identified"} ${coachCount === 1 ? "coach" : "coaches"} across ${dateCount || "no recorded"} journey ${dateCount === 1 ? "date" : "dates"}. ${categorySummary}</p>
       <p><strong>Sample-size note:</strong> ${sampleNote} ${lastReport ? `The latest recorded journey is <time datetime="${lastReport}">${escapeHtml(formatReportDate(lastReport))}</time>.` : "No valid journey date is available."}</p>
       <p>These are historical community observations, not a live inspection or a guarantee of the train’s present condition. Category averages use only the ${ratedCategoryCount} ${ratedCategoryCount === 1 ? "category" : "categories"} for which passengers supplied ratings.</p>
       <p><a href="/methodology.html">Read how RailHygiene collects, aggregates and limits its cleanliness data.</a></p>
@@ -578,7 +589,7 @@ function renderRelatedTrains(related) {
             (train) => `
               <a href="/train/${train.number}/">
                 <strong>${escapeHtml(train.number)} · ${escapeHtml(train.name)}</strong>
-                <span>${escapeHtml(train.src)} → ${escapeHtml(train.dest)}</span>
+                <span>${escapeHtml(routeLabel(train))}</span>
               </a>`,
           )
           .join("")}
@@ -599,8 +610,8 @@ function renderTrainPage(train, stats, related, summaryLastUpdated) {
     hasFeedback
       ? `Check ${feedbackCount} community cleanliness ${
           feedbackCount === 1 ? "report" : "reports"
-        } for train ${train.number} ${train.name}, from ${train.src} to ${train.dest}, including coach, floor and toilet ratings.`
-      : `Find route details and contribute the first community coach cleanliness report for train ${train.number} ${train.name}, travelling from ${train.src} to ${train.dest}.`,
+        } for train ${train.number} ${train.name}${train.src && train.dest ? `, from ${train.src} to ${train.dest}` : ""}, including coach, floor and toilet ratings.`
+      : `Contribute the first community coach cleanliness report for train ${train.number} ${train.name}${train.src && train.dest ? `, travelling from ${train.src} to ${train.dest}` : ""}.`,
     160,
   );
   const lastReport = hasFeedback ? latestFeedbackDate(stats, null) : null;
@@ -623,8 +634,10 @@ function renderTrainPage(train, stats, related, summaryLastUpdated) {
           "@type": "TrainTrip",
           trainNumber: train.number,
           trainName: train.name,
-          departureStation: { "@type": "TrainStation", name: train.src },
-          arrivalStation: { "@type": "TrainStation", name: train.dest },
+          ...(train.src && train.dest ? {
+            departureStation: { "@type": "TrainStation", name: train.src },
+            arrivalStation: { "@type": "TrainStation", name: train.dest },
+          } : {}),
         },
       };
   const breadcrumbSchema = {
@@ -723,7 +736,7 @@ ${GA4_TAG}
     <section class="hero">
       <p class="eyebrow">Indian Railways cleanliness reports</p>
       <h1>${escapeHtml(train.number)} · ${escapeHtml(train.name)}</h1>
-      <p class="route">${escapeHtml(train.src)} <span aria-hidden="true">→</span> ${escapeHtml(train.dest)}</p>
+      <p class="route">${escapeHtml(routeLabel(train))}</p>
       <div class="actions">
         <a class="button primary" href="/open?train=${train.number}" data-ga-event="open_app_click" data-ga-location="train_page_hero" data-train-number="${train.number}">Open in RailHygiene</a>
         <a class="button secondary" href="/trains/">Search another train</a>
@@ -757,7 +770,7 @@ function renderDirectoryPage(trains, indexEligibleTrainNumbers, lastUpdated) {
         <li>
           <a href="/train/${train.number}/" data-ga-event="select_content" data-ga-location="featured_train_results" data-ga-content-type="train" data-ga-content-id="train_${train.number}" data-train-number="${train.number}">
             <strong>${escapeHtml(train.number)} · ${escapeHtml(train.name)}</strong>
-            <span>${escapeHtml(train.src)} → ${escapeHtml(train.dest)}</span>
+            <span>${escapeHtml(routeLabel(train))}</span>
           </a>
         </li>`,
     )
@@ -843,14 +856,14 @@ ${GA4_TAG}
         link.dataset.gaContentId = "train_" + String(train.number || "");
         link.dataset.trainNumber = String(train.number || "");
         title.textContent = String(train.number || "") + " · " + String(train.name || "");
-        route.textContent = String(train.src || "") + " → " + String(train.dest || "");
+        route.textContent = train.src && train.dest ? String(train.src) + " → " + String(train.dest) : "Route details not listed";
         link.append(title, route);
         item.append(link);
         results.append(item);
       }
     };
 
-    fetch("/data/train-directory.json")
+    fetch("/data/train-page-directory.json")
       .then((response) => {
         if (!response.ok) throw new Error("Train directory unavailable");
         return response.json();
@@ -910,7 +923,7 @@ function renderReportsPage(trains, page, pageCount, lastUpdated) {
         train.number,
       )} · ${escapeHtml(train.name)}</strong><span>${escapeHtml(
         train.src,
-      )} → ${escapeHtml(train.dest)}</span></a></li>`,
+      )}${train.src && train.dest ? ` → ${escapeHtml(train.dest)}` : "Route details not listed"}</span></a></li>`,
     )
     .join("");
   const previous =
@@ -1001,7 +1014,12 @@ ${entries
 }
 
 async function generate() {
-  const [trains, summary] = await Promise.all([loadTrains(), loadSummary()]);
+  const [catalogue, summary] = await Promise.all([loadTrains(), loadSummary()]);
+  const known = new Set(catalogue.map(train => train.number));
+  const missing = Object.entries(summary.statsByTrain).filter(([number]) => /^\d{5}$/.test(number) && !known.has(number))
+    .map(([number, stats]) => ({number, name: String(stats.trainName || `Train ${number}`), src: "", dest: "", catalogueSource: "feedback"}));
+  const trains = [...catalogue, ...missing].sort((a,b) => a.number.localeCompare(b.number));
+  await writeJson(path.join(DATA_DIR, "train-page-directory.json"), trains);
   const trainNumbers = new Set(trains.map((train) => train.number));
   const indexEligibleTrainNumbers = new Set(
     Object.entries(summary.statsByTrain)
@@ -1023,6 +1041,7 @@ async function generate() {
   const bySource = new Map();
   const byDestination = new Map();
   for (const train of trains) {
+    if (!train.src || !train.dest) continue;
     const sourceKey = train.src.toLowerCase();
     const destinationKey = train.dest.toLowerCase();
     if (!bySource.has(sourceKey)) bySource.set(sourceKey, []);

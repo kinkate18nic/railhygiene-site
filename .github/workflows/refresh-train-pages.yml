@@ -3,13 +3,11 @@ name: Refresh train pages
 on:
   workflow_dispatch:
   schedule:
-    - cron: "35 2 * * *"
+    # 08:05 and 20:05 India time. GitHub may delay scheduled runs.
+    - cron: "35 2,14 * * *"
   push:
     branches:
       - main
-    paths:
-      - "scripts/**"
-      - ".github/workflows/refresh-train-pages.yml"
 
 permissions:
   contents: write
@@ -21,7 +19,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
 
     steps:
       - name: Check out website
@@ -32,10 +30,28 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
+
+      - name: Test public loaders and deployment boundaries
+        run: node --test scripts/*.test.mjs
+
+      - name: Reconcile older app submissions within the shared read budget
+        if: vars.RAILHYGIENE_PUBLIC_DATA_BACKEND == 'static'
+        run: node scripts/publishing/scripts/reconcile-legacy.mjs
+        env:
+          LEGACY_SYNC_TOKEN: ${{ secrets.RAILHYGIENE_LEGACY_SYNC_TOKEN }}
+
+      - name: Export consistent public data from the controlled service
+        if: vars.RAILHYGIENE_PUBLIC_DATA_BACKEND == 'static'
+        run: node scripts/publishing/scripts/export-public.mjs --output data/feedback
+        env:
+          RAILHYGIENE_PUBLICATION_TOKEN: ${{ secrets.RAILHYGIENE_PUBLICATION_TOKEN }}
 
       - name: Generate train pages and sitemaps
         run: node scripts/generate-train-pages.mjs
+        env:
+          RAILHYGIENE_PUBLIC_DATA_BACKEND: ${{ vars.RAILHYGIENE_PUBLIC_DATA_BACKEND || 'legacy' }}
+          RAILHYGIENE_LOCAL_PUBLIC_DATA: 'true'
 
       - name: Validate generated pages
         run: node scripts/validate-train-pages.mjs
@@ -52,3 +68,26 @@ jobs:
           fi
           git commit -m "Refresh generated train pages"
           git push
+
+      - name: Stage public website files only
+        run: node scripts/stage-pages.mjs --output "$RUNNER_TEMP/railhygiene-pages"
+
+      - name: Upload complete Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/railhygiene-pages
+
+  deploy:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy validated website
+        id: deployment
+        uses: actions/deploy-pages@v4

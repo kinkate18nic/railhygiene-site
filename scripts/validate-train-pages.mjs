@@ -1,11 +1,12 @@
 import { readFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { trainPageQuality } from "./train-page-quality.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const trains = JSON.parse(
-  await readFile(path.join(ROOT, "data", "train-directory.json"), "utf8"),
+  await readFile(path.join(ROOT, "data", existsSync(path.join(ROOT,"data","train-page-directory.json")) ? "train-page-directory.json" : "train-directory.json"), "utf8"),
 );
 const summary = JSON.parse(
   await readFile(path.join(ROOT, "data", "dashboard-summary.json"), "utf8"),
