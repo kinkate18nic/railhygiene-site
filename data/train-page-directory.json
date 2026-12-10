@@ -25261,6 +25261,13 @@
     "dest": "Howrah Jn"
   },
   {
+    "number": "27652",
+    "name": "VANDE BHARAT SL",
+    "src": "",
+    "dest": "",
+    "catalogueSource": "feedback"
+  },
+  {
     "number": "28181",
     "name": "TATA KIR EXP",
     "src": "Tatanagar",
