@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T13:42:19.010Z",
+  "lastUpdated": "2026-12-17T08:47:41.656Z",
   "statsByTrain": {
     "10116": {
       "trainName": "MAO BDTS EXPRESS",
@@ -25971,21 +25971,21 @@
     },
     "13239": {
       "trainName": "PNBE KOTA EXP",
-      "feedbackCount": 1,
+      "feedbackCount": 2,
       "sumGeneralRating": 0,
       "sumFloorRating": 0,
-      "sumToiletRating": 1,
+      "sumToiletRating": 2,
       "sumDustbinRating": 0,
       "ratingCounts": {
         "generalCoach": 0,
         "coachFloor": 0,
-        "toilet": 1,
+        "toilet": 2,
         "dustbin": 0
       },
       "statusCounts": {
         "coachFloorStatus": {},
         "toilet1Status": {
-          "Dirty": 1
+          "Dirty": 2
         },
         "toilet2Status": {},
         "dustbin1Status": {},
@@ -25998,7 +25998,8 @@
         "toilet2WaterNA": 0
       },
       "feedbacksByDate": {
-        "2026-06-10": 1
+        "2026-06-10": 1,
+        "2026-12-16": 1
       },
       "coachStats": {
         "S5": {
@@ -26030,6 +26031,41 @@
           },
           "feedbacksByDate": {
             "2026-06-10": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 1,
+          "avgDustbinRating": 0
+        },
+        "S2": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 1,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 1,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {},
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 0,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-16": 1
           },
           "avgGeneralRating": 0,
           "avgFloorRating": 0,
@@ -27512,15 +27548,15 @@
     },
     "13348": {
       "trainName": "PALAMOU EXP",
-      "feedbackCount": 3,
+      "feedbackCount": 4,
       "sumGeneralRating": 0,
       "sumFloorRating": 1,
-      "sumToiletRating": 7,
+      "sumToiletRating": 9,
       "sumDustbinRating": 0,
       "ratingCounts": {
         "generalCoach": 0,
         "coachFloor": 1,
-        "toilet": 5,
+        "toilet": 6,
         "dustbin": 0
       },
       "statusCounts": {
@@ -27528,7 +27564,7 @@
           "Dirty": 1
         },
         "toilet1Status": {
-          "Dirty": 2
+          "Dirty": 3
         },
         "toilet2Status": {
           "Dirty": 3
@@ -27545,7 +27581,8 @@
       "feedbacksByDate": {
         "2026-06-10": 1,
         "2026-06-02": 1,
-        "2026-08-05": 1
+        "2026-08-05": 1,
+        "2026-12-16": 1
       },
       "coachStats": {
         "S7": {
@@ -27589,20 +27626,22 @@
           "avgDustbinRating": 0
         },
         "S1": {
-          "feedbackCount": 1,
+          "feedbackCount": 2,
           "sumGeneralRating": 0,
           "sumFloorRating": 0,
-          "sumToiletRating": 1,
+          "sumToiletRating": 3,
           "sumDustbinRating": 0,
           "ratingCounts": {
             "generalCoach": 0,
             "coachFloor": 0,
-            "toilet": 1,
+            "toilet": 2,
             "dustbin": 0
           },
           "statusCounts": {
             "coachFloorStatus": {},
-            "toilet1Status": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
             "toilet2Status": {
               "Dirty": 1
             },
@@ -27616,17 +27655,18 @@
             "toilet2WaterNA": 0
           },
           "feedbacksByDate": {
-            "2026-08-05": 1
+            "2026-08-05": 1,
+            "2026-12-16": 1
           },
           "avgGeneralRating": 0,
           "avgFloorRating": 0,
-          "avgToiletRating": 1,
+          "avgToiletRating": 1.5,
           "avgDustbinRating": 0
         }
       },
       "avgGeneralRating": 0,
       "avgFloorRating": 1,
-      "avgToiletRating": 1.4,
+      "avgToiletRating": 1.5,
       "avgDustbinRating": 0
     },
     "13351": {
@@ -53030,6 +53070,79 @@
       "avgToiletRating": 1,
       "avgDustbinRating": 1
     },
+    "20414": {
+      "trainName": "MAHAKAL EXPRESS",
+      "feedbackCount": 1,
+      "sumGeneralRating": 0,
+      "sumFloorRating": 0,
+      "sumToiletRating": 2,
+      "sumDustbinRating": 0,
+      "ratingCounts": {
+        "generalCoach": 0,
+        "coachFloor": 0,
+        "toilet": 1,
+        "dustbin": 0
+      },
+      "statusCounts": {
+        "coachFloorStatus": {},
+        "toilet1Status": {
+          "Dirty": 1
+        },
+        "toilet2Status": {},
+        "dustbin1Status": {},
+        "dustbin2Status": {}
+      },
+      "booleanCounts": {
+        "toilet1Trash": 0,
+        "toilet2Trash": 0,
+        "toilet1WaterNA": 0,
+        "toilet2WaterNA": 0
+      },
+      "feedbacksByDate": {
+        "2026-12-16": 1
+      },
+      "coachStats": {
+        "S4": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 2,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 1,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {},
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 0,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-16": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 2,
+          "avgDustbinRating": 0
+        }
+      },
+      "avgGeneralRating": 0,
+      "avgFloorRating": 0,
+      "avgToiletRating": 2,
+      "avgDustbinRating": 0
+    },
     "20424": {
       "trainName": "PATALKOT EXP",
       "feedbackCount": 1,
@@ -58027,20 +58140,22 @@
     },
     "22177": {
       "trainName": "MAHANAGARI EXP",
-      "feedbackCount": 1,
+      "feedbackCount": 2,
       "sumGeneralRating": 2,
       "sumFloorRating": 0,
-      "sumToiletRating": 0,
+      "sumToiletRating": 3,
       "sumDustbinRating": 0,
       "ratingCounts": {
         "generalCoach": 1,
         "coachFloor": 0,
-        "toilet": 0,
+        "toilet": 1,
         "dustbin": 0
       },
       "statusCounts": {
         "coachFloorStatus": {},
-        "toilet1Status": {},
+        "toilet1Status": {
+          "Clean": 1
+        },
         "toilet2Status": {},
         "dustbin1Status": {},
         "dustbin2Status": {}
@@ -58048,11 +58163,12 @@
       "booleanCounts": {
         "toilet1Trash": 0,
         "toilet2Trash": 0,
-        "toilet1WaterNA": 0,
+        "toilet1WaterNA": 1,
         "toilet2WaterNA": 0
       },
       "feedbacksByDate": {
-        "2026-06-03": 1
+        "2026-06-03": 1,
+        "2026-12-17": 1
       },
       "coachStats": {
         "B2": {
@@ -58087,11 +58203,46 @@
           "avgFloorRating": 0,
           "avgToiletRating": 0,
           "avgDustbinRating": 0
+        },
+        "S3": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 3,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 1,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Clean": 1
+            },
+            "toilet2Status": {},
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 1,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-17": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 3,
+          "avgDustbinRating": 0
         }
       },
       "avgGeneralRating": 2,
       "avgFloorRating": 0,
-      "avgToiletRating": 0,
+      "avgToiletRating": 3,
       "avgDustbinRating": 0
     },
     "22178": {
@@ -61489,21 +61640,21 @@
     },
     "22547": {
       "trainName": "GWL SBIB SF EXP",
-      "feedbackCount": 1,
+      "feedbackCount": 2,
       "sumGeneralRating": 0,
       "sumFloorRating": 0,
-      "sumToiletRating": 4,
+      "sumToiletRating": 5,
       "sumDustbinRating": 0,
       "ratingCounts": {
         "generalCoach": 0,
         "coachFloor": 0,
-        "toilet": 2,
+        "toilet": 3,
         "dustbin": 0
       },
       "statusCounts": {
         "coachFloorStatus": {},
         "toilet1Status": {
-          "Dirty": 1
+          "Dirty": 2
         },
         "toilet2Status": {
           "Dirty": 1
@@ -61518,7 +61669,8 @@
         "toilet2WaterNA": 0
       },
       "feedbacksByDate": {
-        "2026-06-27": 1
+        "2026-06-27": 1,
+        "2026-12-16": 1
       },
       "coachStats": {
         "B2": {
@@ -61557,11 +61709,46 @@
           "avgFloorRating": 0,
           "avgToiletRating": 2,
           "avgDustbinRating": 0
+        },
+        "S6": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 1,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 1,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {},
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 0,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-16": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 1,
+          "avgDustbinRating": 0
         }
       },
       "avgGeneralRating": 0,
       "avgFloorRating": 0,
-      "avgToiletRating": 2,
+      "avgToiletRating": 1.6666666666666667,
       "avgDustbinRating": 0
     },
     "22582": {
@@ -76781,7 +76968,7 @@
     }
   },
   "overallStats": {
-    "totalFeedbacks": 1197,
+    "totalFeedbacks": 1202,
     "feedbacksByDate": {
       "2026-11-25": 6,
       "2026-11-04": 2,
@@ -77032,7 +77219,9 @@
       "2026-12-10": 3,
       "2026-12-13": 8,
       "2026-12-14": 6,
-      "2026-12-15": 4
+      "2026-12-15": 4,
+      "2026-12-16": 4,
+      "2026-12-17": 1
     }
   }
 }
