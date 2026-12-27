@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-26T19:03:17.831Z",
+  "lastUpdated": "2026-12-27T09:21:23.238Z",
   "statsByTrain": {
     "10116": {
       "trainName": "MAO BDTS EXPRESS",
@@ -10897,36 +10897,43 @@
     },
     "12413": {
       "trainName": "GALTADHAM POOJA",
-      "feedbackCount": 1,
-      "sumGeneralRating": 0,
-      "sumFloorRating": 0,
-      "sumToiletRating": 2,
-      "sumDustbinRating": 0,
+      "feedbackCount": 2,
+      "sumGeneralRating": 1,
+      "sumFloorRating": 1,
+      "sumToiletRating": 4,
+      "sumDustbinRating": 2,
       "ratingCounts": {
-        "generalCoach": 0,
-        "coachFloor": 0,
-        "toilet": 2,
-        "dustbin": 0
+        "generalCoach": 1,
+        "coachFloor": 1,
+        "toilet": 4,
+        "dustbin": 2
       },
       "statusCounts": {
-        "coachFloorStatus": {},
-        "toilet1Status": {
+        "coachFloorStatus": {
           "Dirty": 1
+        },
+        "toilet1Status": {
+          "Dirty": 2
         },
         "toilet2Status": {
-          "Dirty": 1
+          "Dirty": 2
         },
-        "dustbin1Status": {},
-        "dustbin2Status": {}
+        "dustbin1Status": {
+          "Unusable": 1
+        },
+        "dustbin2Status": {
+          "Unusable": 1
+        }
       },
       "booleanCounts": {
-        "toilet1Trash": 0,
-        "toilet2Trash": 0,
-        "toilet1WaterNA": 1,
-        "toilet2WaterNA": 1
+        "toilet1Trash": 1,
+        "toilet2Trash": 1,
+        "toilet1WaterNA": 2,
+        "toilet2WaterNA": 2
       },
       "feedbacksByDate": {
-        "2026-05-30": 1
+        "2026-05-30": 1,
+        "2026-12-27": 1
       },
       "coachStats": {
         "B2": {
@@ -10965,12 +10972,55 @@
           "avgFloorRating": 0,
           "avgToiletRating": 1,
           "avgDustbinRating": 0
+        },
+        "S3": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 1,
+          "sumFloorRating": 1,
+          "sumToiletRating": 2,
+          "sumDustbinRating": 2,
+          "ratingCounts": {
+            "generalCoach": 1,
+            "coachFloor": 1,
+            "toilet": 2,
+            "dustbin": 2
+          },
+          "statusCounts": {
+            "coachFloorStatus": {
+              "Dirty": 1
+            },
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {
+              "Dirty": 1
+            },
+            "dustbin1Status": {
+              "Unusable": 1
+            },
+            "dustbin2Status": {
+              "Unusable": 1
+            }
+          },
+          "booleanCounts": {
+            "toilet1Trash": 1,
+            "toilet2Trash": 1,
+            "toilet1WaterNA": 1,
+            "toilet2WaterNA": 1
+          },
+          "feedbacksByDate": {
+            "2026-12-27": 1
+          },
+          "avgGeneralRating": 1,
+          "avgFloorRating": 1,
+          "avgToiletRating": 1,
+          "avgDustbinRating": 1
         }
       },
-      "avgGeneralRating": 0,
-      "avgFloorRating": 0,
+      "avgGeneralRating": 1,
+      "avgFloorRating": 1,
       "avgToiletRating": 1,
-      "avgDustbinRating": 0
+      "avgDustbinRating": 1
     },
     "12414": {
       "trainName": "GALTADHAM POOJA",
@@ -77338,7 +77388,7 @@
     }
   },
   "overallStats": {
-    "totalFeedbacks": 1208,
+    "totalFeedbacks": 1209,
     "feedbacksByDate": {
       "2026-11-25": 6,
       "2026-11-04": 2,
@@ -77591,7 +77641,8 @@
       "2026-12-14": 6,
       "2026-12-15": 5,
       "2026-12-16": 7,
-      "2026-12-17": 3
+      "2026-12-17": 3,
+      "2026-12-27": 1
     }
   }
 }
