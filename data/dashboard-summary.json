@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-29T21:28:54.429Z",
+  "lastUpdated": "2026-12-30T09:48:28.251Z",
   "statsByTrain": {
     "10116": {
       "trainName": "MAO BDTS EXPRESS",
@@ -11856,15 +11856,15 @@
     },
     "12430": {
       "trainName": "NDLS LKO AC EXP",
-      "feedbackCount": 4,
+      "feedbackCount": 5,
       "sumGeneralRating": 1,
       "sumFloorRating": 3,
-      "sumToiletRating": 9,
+      "sumToiletRating": 13,
       "sumDustbinRating": 8,
       "ratingCounts": {
         "generalCoach": 1,
         "coachFloor": 1,
-        "toilet": 7,
+        "toilet": 9,
         "dustbin": 2
       },
       "statusCounts": {
@@ -11872,11 +11872,11 @@
           "Clean": 1
         },
         "toilet1Status": {
-          "Dirty": 3,
+          "Dirty": 4,
           "Clean": 1
         },
         "toilet2Status": {
-          "Dirty": 3
+          "Dirty": 4
         },
         "dustbin1Status": {
           "Usable": 1
@@ -11895,7 +11895,8 @@
         "2026-05-01": 1,
         "2026-06-20": 1,
         "2026-11-16": 1,
-        "2026-08-02": 1
+        "2026-08-02": 1,
+        "2026-12-29": 1
       },
       "coachStats": {
         "A4": {
@@ -11977,11 +11978,48 @@
           "avgFloorRating": 0,
           "avgToiletRating": 3,
           "avgDustbinRating": 0
+        },
+        "A3": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 4,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 2,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {
+              "Dirty": 1
+            },
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 0,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-29": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 2,
+          "avgDustbinRating": 0
         }
       },
       "avgGeneralRating": 1,
       "avgFloorRating": 3,
-      "avgToiletRating": 1.2857142857142858,
+      "avgToiletRating": 1.4444444444444444,
       "avgDustbinRating": 4
     },
     "12432": {
@@ -29528,6 +29566,79 @@
       "avgGeneralRating": 0,
       "avgFloorRating": 0,
       "avgToiletRating": 1,
+      "avgDustbinRating": 0
+    },
+    "14311": {
+      "trainName": "ALA HAZRAT EXP",
+      "feedbackCount": 1,
+      "sumGeneralRating": 0,
+      "sumFloorRating": 0,
+      "sumToiletRating": 2,
+      "sumDustbinRating": 0,
+      "ratingCounts": {
+        "generalCoach": 0,
+        "coachFloor": 0,
+        "toilet": 1,
+        "dustbin": 0
+      },
+      "statusCounts": {
+        "coachFloorStatus": {},
+        "toilet1Status": {
+          "Dirty": 1
+        },
+        "toilet2Status": {},
+        "dustbin1Status": {},
+        "dustbin2Status": {}
+      },
+      "booleanCounts": {
+        "toilet1Trash": 0,
+        "toilet2Trash": 0,
+        "toilet1WaterNA": 0,
+        "toilet2WaterNA": 0
+      },
+      "feedbacksByDate": {
+        "2026-12-29": 1
+      },
+      "coachStats": {
+        "A1": {
+          "feedbackCount": 1,
+          "sumGeneralRating": 0,
+          "sumFloorRating": 0,
+          "sumToiletRating": 2,
+          "sumDustbinRating": 0,
+          "ratingCounts": {
+            "generalCoach": 0,
+            "coachFloor": 0,
+            "toilet": 1,
+            "dustbin": 0
+          },
+          "statusCounts": {
+            "coachFloorStatus": {},
+            "toilet1Status": {
+              "Dirty": 1
+            },
+            "toilet2Status": {},
+            "dustbin1Status": {},
+            "dustbin2Status": {}
+          },
+          "booleanCounts": {
+            "toilet1Trash": 0,
+            "toilet2Trash": 0,
+            "toilet1WaterNA": 0,
+            "toilet2WaterNA": 0
+          },
+          "feedbacksByDate": {
+            "2026-12-29": 1
+          },
+          "avgGeneralRating": 0,
+          "avgFloorRating": 0,
+          "avgToiletRating": 2,
+          "avgDustbinRating": 0
+        }
+      },
+      "avgGeneralRating": 0,
+      "avgFloorRating": 0,
+      "avgToiletRating": 2,
       "avgDustbinRating": 0
     },
     "14321": {
@@ -77883,7 +77994,7 @@
     }
   },
   "overallStats": {
-    "totalFeedbacks": 1218,
+    "totalFeedbacks": 1220,
     "feedbacksByDate": {
       "2026-11-25": 6,
       "2026-11-04": 2,
@@ -78138,7 +78249,8 @@
       "2026-12-16": 7,
       "2026-12-17": 3,
       "2026-12-27": 4,
-      "2026-12-28": 6
+      "2026-12-28": 6,
+      "2026-12-29": 2
     }
   }
 }
